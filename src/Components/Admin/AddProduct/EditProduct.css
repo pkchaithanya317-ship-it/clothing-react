@@ -1,0 +1,94 @@
+
+.edit-product-container {
+  min-height: 100vh;
+  background-color: #f4f6f8;
+  padding: 30px 15px;
+}
+
+
+.edit-product-form {
+  max-width: 650px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.edit-product-heading {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: #111827;
+}
+
+.edit-product-name,
+.edit-product-description,
+.edit-product-number,
+.edit-product-size,
+.edit-product-color,
+.edit-product-stock,
+.edit-product-date,
+.edit-product-category {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.edit-product-name:focus,
+.edit-product-description:focus,
+.edit-product-number:focus,
+.edit-product-size:focus,
+.edit-product-color:focus,
+.edit-product-stock:focus,
+.edit-product-date:focus,
+.edit-product-category:focus {
+  border-color: rgb(133, 181, 200);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.edit-product-form input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.edit-product-form button {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  /* background-color: rgb(249, 218, 174); */
+  background-color: rgb(133, 181, 200);
+}
+
+/* Disabled button */
+.edit-product-form button:disabled {
+  background-color: #9ca3af !important;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .edit-product-form {
+    padding: 20px;
+  }
+
+  .edit-product-heading {
+    font-size: 20px;
+  }
+}

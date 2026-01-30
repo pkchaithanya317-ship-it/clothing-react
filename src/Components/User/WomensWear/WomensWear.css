@@ -1,0 +1,176 @@
+/* .product-section{
+    padding:56px 0;
+    background-color: #ffffff;
+}
+.container{
+    width:100%;
+    max-width:1000px;
+    margin:0 auto;
+    padding:0 16px;
+}
+.header{
+    text-align:center;
+    max-width:600px;
+    margin:0 auto 40px auto;
+}
+.subtitle{
+    font-size: 14px;
+    color:rgb(244, 86, 112);
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+.title{
+    font-size: 32px;
+    font-weight: 700;
+    color:#111827;
+    margin-bottom:12px;
+}
+.description{
+    font-size: 13px;
+    color: #9ca3af;
+    line-height:1.6;
+}
+.body-section{
+    display: grid;
+    grid-template-columns: repeat(1,1fr);
+    place-items: centre;
+    gap:20px;
+}
+@media(min-width:640px){
+    .body-section{
+        grid-template-columns: repeat(3,1fr);
+    }
+}
+@media(min-width:768px){
+    .body-section{
+        grid-template-columns: repeat(4,1fr);
+
+    }
+}
+@media(min-width:1024px){
+    .body-section{
+        grid-template-columns: repeat(5,1fr);
+        
+    }
+} */
+ .womens-product-section {
+  padding: 56px 0;
+  background-color: #ffffff;
+}
+
+.womens-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Header */
+.womens-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+.womens-subtitle {
+  font-size: 14px;
+  color: rgb(244, 86, 112);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.womens-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.womens-description {
+  font-size: 13px;
+  color: #9ca3af;
+  line-height: 1.6;
+}
+
+/* Grid */
+.womens-body-section {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  place-items: center;
+  gap: 20px;
+}
+
+/* Card */
+.womens-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  width: 100%;
+  max-width: 220px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.womens-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.womens-card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 10px;
+  background-color: white;
+}
+
+
+.womens-font-semibold {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin-top: 12px;
+}
+
+.womens-text {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* Rating */
+.womens-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #f59e0b;
+  margin-top: 6px;
+}
+
+/* Price */
+.womens-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  margin-top: 8px;
+}
+
+/* Responsive */
+@media (min-width: 640px) {
+  .womens-body-section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .womens-body-section {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .womens-body-section {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

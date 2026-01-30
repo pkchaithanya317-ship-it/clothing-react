@@ -1,0 +1,65 @@
+
+.view-user-order-container {
+  padding: 20px;
+  background-color: #f5f6fa;
+  min-height: 100vh;
+}
+
+
+.view-user-order-heading {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 28px;
+  color: rgb(176, 105, 118);
+  font-weight: 800;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+
+.view-user-order-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+}
+
+
+.view-user-order-table thead tr {
+  background-color: rgb(214, 181, 187);
+  color: #ffffff;
+}
+
+.view-user-order-table th,
+.view-user-order-table td {
+  padding: 10px;
+  text-align: center;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+
+.view-user-order-table img {
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+
+.view-user-order-table tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+
+
+
+.view-user-order-table a {
+  display: inline-block;
+  padding: 8px 14px;
+  background-color: #2ecc71;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.view-user-order-table a:hover {
+  background-color: #27ae60;
+}

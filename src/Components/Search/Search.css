@@ -1,0 +1,11 @@
+.search-result{
+    align-content: center;
+    /* color: pink; */
+     margin: 5px;
+    color: rgb(239, 85, 85);
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+
+}
+.no-found{
+    margin: 5px;
+}

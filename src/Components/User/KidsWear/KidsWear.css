@@ -1,0 +1,122 @@
+
+ .kids-product-section {
+  padding: 56px 0;
+  background-color: #ffffff;
+}
+
+.kids-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Header */
+.kids-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+.kids-subtitle {
+  font-size: 14px;
+  color: rgb(244, 86, 112);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.kids-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.kids-description {
+  font-size: 13px;
+  color: #9ca3af;
+  line-height: 1.6;
+}
+
+/* Grid */
+.kids-body-section {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  place-items: center;
+  gap: 20px;
+}
+
+/* Card */
+.kids-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  width: 100%;
+  max-width: 220px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.kids-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.kids-card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 10px;
+  background-color: white;
+}
+
+
+.kids-font-semibold {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin-top: 12px;
+}
+
+.kids-text {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* Rating */
+.kids-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #f59e0b;
+  margin-top: 6px;
+}
+
+/* Price */
+.kids-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  margin-top: 8px;
+}
+
+/* Responsive */
+@media (min-width: 640px) {
+  .kids-body-section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .kids-body-section {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .kids-body-section {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

@@ -1,0 +1,74 @@
+
+.add-category-container {
+  min-height: 100vh;
+  background-color: #f4f6f8;
+  padding: 30px 15px;
+}
+
+
+.add-category-form {
+  max-width: 500px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.add-category-heading {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: #111827;
+}
+
+.add-category-name,
+.add-category-category {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.add-category-name:focus,
+.add-category-category:focus {
+  border-color: rgb(133, 181, 200);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+
+.add-category-form button {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  background-color: rgb(133, 181, 200);
+  
+}
+
+
+.add-category-form button:disabled {
+  background-color: #9ca3af !important;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .add-category-form {
+    padding: 20px;
+  }
+
+  .add-category-heading {
+    font-size: 20px;
+  }
+}

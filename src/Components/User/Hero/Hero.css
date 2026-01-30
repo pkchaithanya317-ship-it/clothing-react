@@ -1,0 +1,160 @@
+
+.hero {
+  background-color: #f8f8f8;
+  padding: 60px 0;
+  position: relative;
+  overflow: hidden;
+  /* min-height: 550px; */
+  /* display: flex; */
+  align-items: center;
+  
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -150px;
+  right: -200px;
+  width: 700px;
+  height: 700px;
+  background: rgb(214, 181, 187);
+  transform: rotate(45deg);
+  border-radius: 40px;
+  z-index: 1;
+}
+
+/* Keep content above shape */
+.hero-container,
+.arrow {
+  position: relative;
+  z-index: 2;
+}
+
+.hero.light {
+  background-color: #f7f7f7;
+}
+
+.hero-container {
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* margin-right: 100; */
+  
+}
+
+.hero-text h1 {
+  font-size: 80px;
+  font-weight: bold;
+  margin-bottom: 1px;
+}
+
+.hero-text p {
+  color: #666;
+  margin-bottom: 20px;
+  max-width: 420px;
+  opacity: 0.8;
+}
+
+.hero-text button {
+  background-color: rgb(244, 86, 112);
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.hero-text button:hover {
+  background-color: rgb(200, 50, 80);
+}
+
+.hero-image img {
+  width: 400px;
+  height: 500px;
+  animation: slideFade 0.8s ease;
+  border-radius: 100px;
+}
+
+@keyframes slideFade {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero-image img {
+    width: 200px;
+    max-width: 50%;
+    height: auto;
+  }
+  .hero-text h1 {
+    font-size: 36px;
+  }
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  border: none;
+  font-size: 24px;
+  padding: 12px 16px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  z-index: 10;
+  user-select: none;
+}
+
+.arrow.left {
+  left: 20px;
+}
+
+.arrow.right {
+  right: 20px;
+}
+
+.arrow:hover {
+  background-color: rgb(244, 86, 112);
+  color: white;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: #ccc;
+  border-radius: 50%;
+  margin: 0 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.dot.active {
+  background: rgb(244, 86, 112);
+}
+
+.dot:hover {
+  background: rgb(244, 86, 112);
+} 
+
+
