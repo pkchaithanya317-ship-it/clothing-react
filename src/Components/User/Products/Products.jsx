@@ -8,83 +8,11 @@ import "./Products.css"
 import React ,{useState,useEffect}from "react";
 import "./Products.css";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 
-// const ProductsData=[
-//   {
-//     id:1,
-//     img:img1,
-//     title:"Women's Ethnic",
-//     rating:5.0,
-//     color:"white",
-//     aosDelay:"0",
-//   },
-//   {
-//     id:2,
-//     img:img2,
-//     title:"Women's western",
-//     rating:4.5,
-//     color:"black",
-//     aosDelay:"0",
-//   },
-//   {
-//     id:3,
-//     img:img3,
-//     title:"Women's western",
-//     rating:4.5,
-//     color:"brown",
-//     aosDelay:"0",
-//   },
-//   {
-//     id:4,
-//     img:img4,
-//     title:"Women's western",
-//     rating:4.5,
-//     color:"pink",
-//     aosDelay:"0",
-//   },
-  
-// ];
 
-// const Products = () => {
-//   return (
-//     <div className='product-section'> 
-//         <div className='container'>
-//           {/* header section */}
-//             <div className='header'>
-//               <p className='subtitle'>Top Selling for you</p>
-//               <h1 className='title'>Products</h1>
-//               <p className='description'>Lorem ipsum dolor sit amet consectetur adipisicing elit.
-//                  Quo asperiores veniam architecto, perspiciatis placeat corrupti 
-//                  tenetur ex esse dolorum </p>
-//             </div>
-//             {/* body section */}
-//             <div className='body-section'>
-//               {/* card section */}
-//               {ProductsData.map((data)=>(
-//                 <div key={data.id} className='card'>
-//                   <img src={data.img} alt=""
-//                   className='card-img'/>
-//                   <div>
-//                     <img src={data.img} alt='' className='img-card'/>
-//                     <div><h3 className='font-semibold'>{data.title}</h3>
-//                     <p className='text'>{data.color}</p></div>
-//                     {/* <div>
-//                       <FaStar className="rating"/>
-//                       <span>{data.rating}</span>
-//                     </div> */}
-                   
-//                   </div>
-//                   </div>
-//               ))}
 
-//             </div>
-//         </div>
-//     </div>
-//   )
-// }
-
-// export default Products
 
 
 // import img1 from "../../../Assets/Women/banner2.webp";
@@ -131,7 +59,15 @@ import axios from "axios";
 
 
 const Products = () => {
+    const navigate = useNavigate();
    const [ProductsData,setProductsData]=useState([]);
+  //  const [avgRating, setAvgRating] = useState(0);
+const lid=localStorage.getItem("lid");
+const type=localStorage.getItem("type")
+console.log(lid,"lid")
+console.log(type,"user")
+
+
   useEffect(()=>{
     const fetchdata=async()=>{
       try{
@@ -141,6 +77,7 @@ const Products = () => {
       }
       catch(e){
         console.log(e)
+        
       }
     }
     fetchdata();
@@ -149,24 +86,59 @@ const Products = () => {
   },[])
   const handleClick=async(id)=>{
 
+    
+  if (!lid) {
+      alert("please login lid")
+      navigate("/login")
+    }
+    else if (type=="admin" ) {
+      alert("please login  type")
+      navigate("/login")
+    }
+    // else if(type!="admin"){
+    //   alert("not found")
+    //   // navigate("/login")
+    // }
+    else{
+    
+
       const formdata = new FormData();
 
       formdata.append("lid",localStorage.getItem('lid'));
       formdata.append("pid", id);
+      
 
    
     const vv=await axios.post(`http://127.0.0.1:8000/myapp/add_cart_post/`,formdata)
 
-    if(vv.data.message === "Added"){
+    if(vv.data.message === "Added"
+     
+    ){
 
         alert("Added")
         window.location.reload();
+    
         
     }
-   
+     else if (vv.data.message === "Already Added") {
+        alert("Product already added to cart");
+      } 
+       else if (vv.data.message === "Out of stock") {
+        alert("Out of stock");
+      } 
+
+
+   else {
+    alert("please login")
+    // navigate("/login")
+   }
+    
+  }
 
   }
-  
+  // const StarRating = ({ rating }) => {
+  // const totalStars = 5;}
+   
 
   return (
     <div>
@@ -192,6 +164,8 @@ const Products = () => {
                 src={`http://127.0.0.1:8000${data.image}`}
                 alt={data.title}
                 className="card-img"
+                onClick={() => navigate(`/product/${data.id}`)}
+                 style={{ cursor: "pointer" }}
               />
 
               <h3 className="font-semibold">{data.name}</h3>
@@ -199,7 +173,7 @@ const Products = () => {
 
               {/* Rating */}
               <div className="rating">
-  ⭐ <span>{data.rating}</span>
+  ⭐ <span>{data.avg_rating}</span>
 </div>
 
 

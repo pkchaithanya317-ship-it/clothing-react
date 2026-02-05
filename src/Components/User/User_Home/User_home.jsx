@@ -17,7 +17,7 @@ const User_home = () => {
       <Navbar/>
       <Hero/> 
       <Products/> 
-      <TopRatedProducts/> 
+      {/* <TopRatedProducts/>  */}
       <Footer/>
 
     </div>

@@ -176,14 +176,16 @@ const Login = () => {
         alert("Successfully Logged In");
 
         // IMPORTANT
-        localStorage.setItem("user", "true");
         localStorage.setItem("lid", res.data.lid);
 
         setFormData({ username: "", password: "" });
 
         if (res.data.type === "admin") {
+          localStorage.setItem("type", "admin");
+
           navigate("/Admin_home");
         } else {
+          localStorage.setItem("type", "user");
           navigate("/");
         }
       } else {

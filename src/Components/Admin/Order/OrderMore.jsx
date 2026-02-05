@@ -62,9 +62,11 @@ const OrderMore=()=>{
 
 
   return (
+    <div>
+       <AdminNavbar/>
     <div className="view-ordermore-container">
 
-                <AdminNavbar/>
+               
 
       <h2 className="view-ordermore-heading">ORDER</h2>
 
@@ -108,6 +110,7 @@ const OrderMore=()=>{
 
         </tbody>
       </table>
+    </div>
     </div>
   );
 };

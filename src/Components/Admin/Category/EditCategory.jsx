@@ -91,8 +91,10 @@ const EditCategory = () => {
 
 
   return (
-    <div className="edit-category-container">
+    <div>
       <AdminNavbar />
+    <div className="edit-category-container">
+      
 
       <form className="edit-category-form" onSubmit={handleSubmit}>
         <h2 className="edit-category-heading">Update Category</h2>
@@ -137,6 +139,7 @@ const EditCategory = () => {
           {loading ? "Updating..." : "Update Category"}
         </button>
       </form>
+    </div>
     </div>
   );
 };

@@ -65,8 +65,10 @@ const ViewNotification=()=>{
 
 
   return (
+    <div>
+       <AdminNavbar/>
     <div className="notification-container">
-      <AdminNavbar/>
+     
       
        {/* <div className='search'>
     <input
@@ -131,6 +133,7 @@ const ViewNotification=()=>{
 
         </tbody>
       </table>
+    </div>
     </div>
   );
 };

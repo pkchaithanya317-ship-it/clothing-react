@@ -1,21 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import Navbar from "../Navbar/Navbar";
 
-// import "./AddNotifications.css"
-import Navbar from '../Navbar/Navbar';
 
 const AddRating = () => {
-    const navigate = useNavigate();
-     const [formData, setFormData] = useState({
-   
-    date:"",
-    review:"",
-    rating:""
-   
-   
-    });
-   
+  const { id } = useParams(); // product ID
+  const navigate = useNavigate();
+
+  const [formData, setFormData] = useState({
+    date: "",
+    review: "",
+    rating: 0,
+  });
 
   const [loading, setLoading] = useState(false);
 
@@ -23,45 +20,44 @@ const AddRating = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-    const handleSubmit = async (e) => {
+  const handleStarClick = (starValue) => {
+    setFormData({ ...formData, rating: starValue });
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (!formData.rating) {
+      alert("Please select a rating");
+      return;
+    }
+
     setLoading(true);
 
     try {
       const data = new FormData();
-     data.append("lid",localStorage.getItem('lid'));
+      data.append("lid", localStorage.getItem("lid"));
       data.append("pid", id);
       data.append("date", formData.date);
       data.append("review", formData.review);
       data.append("rating", formData.rating);
-      
-      
-      
-     
-      // if (image) data.append("image", image);
 
-      const res = await axios.post("http://127.0.0.1:8000/myapp/add_rating", data, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
+      const res = await axios.post(
+        "http://127.0.0.1:8000/myapp/add_rating/",
+        data,
+        { headers: { "Content-Type": "multipart/form-data" } }
+      );
 
       if (res.data.status) {
-        alert(res.data.message || "Added");
-        // navigate("/");
-        // setFormData({ name: "",phone:"", address:"",email: "",city:"",pincode:"", username:"",password:""});
-        
-        console.log(res.data)
-        // window.location="/";
-         navigate("/Notifications");
-        // setImage(null);
-      } 
-      else {
-        alert(res.data.message || "failed!");
-                 navigate("/ViewNotification");
+        alert(res.data.message || "Rating added successfully!");
+        navigate("/ViewOrder"); // redirect back
 
+      } else {
+        alert(res.data.message || "Failed to add rating!");
       }
     } catch (err) {
       console.error(err);
-      alert(err.response?.data?.message || "failed. Try again!");
+      alert(err.response?.data?.message || "Failed. Try again!");
     } finally {
       setLoading(false);
     }
@@ -69,63 +65,55 @@ const AddRating = () => {
 
   return (
     <div className="noti-container">
-      <Navbar/>
-      <form
-        className="noti-form"
-        onSubmit={handleSubmit}
-       
-      >
+      <Navbar />
+      <form onSubmit={handleSubmit} className="noti-form">
         <h2 className="noti-heading">Add Rating</h2>
 
-        
         <input
           type="date"
           name="date"
-          placeholder="Date"
           value={formData.date}
           onChange={handleChange}
-          className=""
+          required
         />
 
-        <span
-            key={starValue}
-            onClick={() => setRating(starValue)}
-            style={{
-              cursor: "pointer",
-              fontSize: "2rem",
-              color: starValue <= rating ? "gold" : "gray",
-            }}
-          >
-            ★
-          </span>
+        {/* Star rating */}
+        <div style={{ margin: "10px 0", fontSize: "2rem" }}>
+          {[1, 2, 3, 4, 5].map((starValue) => (
+            <span
+              key={starValue}
+              onClick={() => handleStarClick(starValue)}
+              style={{
+                cursor: "pointer",
+                color: starValue <= formData.rating ? "gold" : "gray",
+              }}
+            >
+              ★
+            </span>
+          ))}
+        </div>
 
         <input
           type="text"
           name="review"
-          placeholder="review"
           value={formData.review}
           onChange={handleChange}
-          className=""
+          placeholder="Write your review..."
           required
         />
-
-
-
 
         <button
           type="submit"
           disabled={loading}
-          className={`w-full text-white p-3 rounded-lg transition ${
-            loading
-              ? "bg-gray-400 cursor-not-allowed"
-              : "bg-blue-600 hover:bg-blue-700"
+          className={`w-full p-3 rounded-lg text-white ${
+            loading ? "bg-gray-400" : "bg-blue-600 hover:bg-blue-700"
           }`}
         >
           {loading ? "Adding..." : "Add"}
         </button>
       </form>
     </div>
-  )
-}
+  );
+};
 
-export default AddRating
+export default AddRating;

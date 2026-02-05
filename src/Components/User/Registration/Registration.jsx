@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import Navbar from '../Navbar/Navbar';
+import "./Registration.css"
 
 const Registration = () => {
     const navigate = useNavigate();
@@ -69,14 +70,14 @@ const Registration = () => {
   };
 
   return (
-    <div className="">
+    <div className="add-reg-container">
       <Navbar/>
       <form
-        className=""
+        className="add-reg-form"
         onSubmit={handleSubmit}
        
       >
-        <h2 className="">Register</h2>
+        <h2 className="add-reg-heading">Register</h2>
 
         <input
           type="text"
@@ -84,7 +85,7 @@ const Registration = () => {
           placeholder="Name..."
           value={formData.name}
           onChange={handleChange}
-          className=""
+          className="add-reg-name"
           required
         />
 
@@ -95,7 +96,7 @@ const Registration = () => {
           placeholder="Phone..."
           value={formData.phone}
           onChange={handleChange}
-          className=""
+          className="add-reg-phone"
         />
         
         <input
@@ -104,7 +105,7 @@ const Registration = () => {
           placeholder="Address..."
           value={formData.address}
           onChange={handleChange}
-          className=""
+          className="add-reg-address"
           required
         />
         <input
@@ -113,7 +114,7 @@ const Registration = () => {
           placeholder="Email..."
           value={formData.email}
           onChange={handleChange}
-          className=""
+          className="add-reg-email"
           required
         />
         <input
@@ -122,7 +123,7 @@ const Registration = () => {
           placeholder="City..."
           value={formData.city}
           onChange={handleChange}
-          className=""
+          className="add-reg-city"
           required
         />
         <input
@@ -131,7 +132,7 @@ const Registration = () => {
           placeholder="Pincode..."
           value={formData.pincode}
           onChange={handleChange}
-          className=""
+          className="add-reg-pincode"
           required
         />
 
@@ -141,7 +142,7 @@ const Registration = () => {
           placeholder="Username"
           value={formData.username}
           onChange={handleChange}
-          className=""
+          className="add-reg-username"
           required
        />
 
@@ -151,7 +152,7 @@ const Registration = () => {
           placeholder="Password"
           value={formData.password}
           onChange={handleChange}
-          className=""
+          className="add-reg-password"
           required
         />
 

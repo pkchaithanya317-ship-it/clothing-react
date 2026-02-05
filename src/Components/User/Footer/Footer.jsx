@@ -32,18 +32,18 @@ const Footer = () => {
         <div className="footer-links">
           <h3>Links</h3>
           <a href="/">Home</a>
-          <a href="#">About</a>
-          <a href="#">Contact</a>
+          {/* <a href="#">About</a> */}
+          {/* <a href="#">Contact</a> */}
         </div>
 
         {/* Right */}
         <div className="footer-links">
           <h3>Categories</h3>
-          <a href="/TopRatedProducts">Top Rated</a>
-          <a href="#">Kid's Wear</a>
-          <a href="#">Men's Wear</a>
-          <a href="/Products">Women's Wear</a>
-          <a href="#">Trending Items</a>
+          {/* <a href="/TopRatedProducts">Top Rated</a> */}
+          <a href="/KidsWear">Kid's Wear</a>
+          <a href="/MensWear">Men's Wear</a>
+          <a href="/WomensWear">Women's Wear</a>
+          {/* <a href="/Products">Trending Items</a> */}
         </div>
 
         {/* Contact */}

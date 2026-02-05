@@ -65,8 +65,10 @@ const ViewProducts=()=>{
 
 
   return (
-    <div className="view-product-container">
+    <div>
       <AdminNavbar/>
+    <div className="view-product-container">
+      
 
       {/* <div className="search"> <input 
       type="text"
@@ -97,6 +99,7 @@ const ViewProducts=()=>{
             <th>Stock</th>
             <th>Date</th>
             <th>Category</th>
+            <th>Rating</th>
             <th></th>
           </tr>
         </thead>
@@ -116,6 +119,7 @@ const ViewProducts=()=>{
               <td>{Products.stock}</td>
               <td>{Products.date}</td>
               <td>{Products.category}</td>
+              <td>{Products.avg_rating}</td>
 
               <td>
               <button onClick={() => Delete(Products.id)}>Delete</button>
@@ -136,7 +140,7 @@ const ViewProducts=()=>{
               </tr>
             )}
             <tr>
-                <td colSpan={10}>
+                <td colSpan={11}>
                     <a href="/AddProduct">Add new</a>
                 </td>
             
@@ -145,6 +149,7 @@ const ViewProducts=()=>{
 
         </tbody>
       </table>
+    </div>
     </div>
   );
 };

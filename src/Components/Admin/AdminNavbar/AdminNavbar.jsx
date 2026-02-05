@@ -27,8 +27,8 @@ const AdminNavbar = () => {
 
   // Check login status on mount
   useEffect(() => {
-    const user = localStorage.getItem("user");
-    if (user) {
+    const user = localStorage.getItem("type");
+    if (user==="admin") {
       setIsLoggedIn(true);
     } else {
       setIsLoggedIn(false);
@@ -37,7 +37,7 @@ const AdminNavbar = () => {
   }, [navigate]);
 
   const handleLogout = () => {
-    localStorage.removeItem("user");
+    localStorage.removeItem("type");
     localStorage.removeItem("lid");
     setIsLoggedIn(false);
     navigate("/login");
@@ -81,7 +81,7 @@ const AdminNavbar = () => {
                       <h3><a href='/Admin_home'>Home</a></h3>
                       <h3><a href='/ViewCategory'>Category</a></h3>
                       <h3><a href='/ViewProducts'>Products</a></h3>
-                      <h3><a href='#'>Discounts & Offers</a></h3>
+                      {/* <h3><a href='#'>Discounts & Offers</a></h3> */}
                       <h3><a href='/ViewNotification'>Notifications</a></h3>
                       <h3><a href='/Order'>Orders</a></h3>
                       <h3><a href='/ViewRegisteredUser'>Registered Users</a></h3>

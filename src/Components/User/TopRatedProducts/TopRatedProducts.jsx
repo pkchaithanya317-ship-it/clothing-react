@@ -3,6 +3,7 @@ import "./TopRatedProducts.css"
 // import img1 from "../../../Assets/TopRated/top.webp"
 import Navbar from '../Navbar/Navbar'
 import axios from 'axios'
+import { useNavigate } from "react-router-dom";
 
 // const ProductsData=[
 //     {
@@ -28,6 +29,7 @@ import axios from 'axios'
 // ]
 
 const TopRatedProducts = () => {
+  const navigate = useNavigate();
 
     const [ProductsData,setProductsData]=useState([]);
   useEffect(()=>{
@@ -88,13 +90,17 @@ const TopRatedProducts = () => {
                     key={data.id}>
                         {/* image section*/}
                         <div  className='rated-product-img'>
+                          
                             <img src={`http://127.0.0.1:8000${data.image}`} alt={data.title}
+                            onClick={() => navigate(`/product/${data.id}`)}
+                 style={{ cursor: "pointer" }}
                            />
+                           
                         </div>
                         {/* details section */}
                         <div className='rated-product-details'>
                             <div className='stars'>
-                                ⭐⭐⭐⭐⭐
+                               ⭐ <span>{data.avg_rating}</span>
                             </div>
                             <h2>{data.name}</h2>
                             <p>{data.description}</p>

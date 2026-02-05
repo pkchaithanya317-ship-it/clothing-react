@@ -7,7 +7,9 @@ import logo from './logo.svg';
 // import Home from './Components/Admin/Home/Home';
 import User_home from './Components/User/User_Home/User_home';
 import Login from './Components/Admin/Login/Login';
-import Admin_home from './Components/Admin/AdminNavbar/AdminNavbar'
+// import Admin_home from './Components/Admin/AdminNavbar/AdminNavbar'
+import Admin_home from './Components/Admin/Home/Admin_home';
+
 import Registration from './Components/User/Registration/Registration';
 import AddCategory from './Components/Admin/Category/AddCategory';
 import AddProduct from './Components/Admin/AddProduct/AddProduct';
@@ -32,6 +34,8 @@ import { useState } from 'react';
 import Payment from './Components/User/Payment/Payment';
 import EditProduct from './Components/Admin/AddProduct/EditProduct';
 import EditCategory from './Components/Admin/Category/EditCategory';
+import ProductDetails from './Components/User/ProductDetails/ProductDetails';
+import AddRating from './Components/User/AddRating/AddRating';
 
 function App() {
 
@@ -73,6 +77,8 @@ function App() {
       <Route path='/Payment' element={<Payment/>}/>
       <Route path='/EditProduct/:id' element={<EditProduct/>}/>
       <Route path='/EditCategory/:id' element={<EditCategory/>}/>
+      <Route path="/product/:id" element= {<ProductDetails/>}/>
+      <Route path="/AddRating/:id" element={<AddRating />} />
       
       
      

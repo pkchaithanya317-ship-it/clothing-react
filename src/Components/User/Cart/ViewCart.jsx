@@ -218,6 +218,7 @@ const updateQuantity = async (id, action) => {
  handler: async function (response) {
       try {
         console.log("Payment response:", response);
+        
 
         const vv = await axios.post("http://127.0.0.1:8000/myapp/add_order_post/",formdata);
 
@@ -314,7 +315,7 @@ const updateQuantity = async (id, action) => {
 
   {isLoading && <p>Loading Razorpay...</p>}
       {error && <p>Error Loading Razorpay: {error}</p>}
-      <button onClick={()=>order(item.id,item.price)} disabled={isLoading}>
+      <button  className="pay-btn" onClick={()=>order(item.id,item.price)} disabled={isLoading}>
         Pay Now
       </button>
 

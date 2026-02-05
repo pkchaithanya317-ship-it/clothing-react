@@ -86,40 +86,30 @@ const ViewOrderMore=()=>{
             <th>Order</th>
             <th>Quantity</th>
             <th>Price</th>
+            {/* <th>Rating</th> */}
             
             {/* <th></th> */}
           </tr>
         </thead>
 
         <tbody className="view-user-ordermore-col">
-          {ordermore.map((ordermoree)=>(
-            <tr key={ordermoree.id}>
-              <td>{ordermoree.slno}</td>
-              <td>{ordermoree.date}</td>
-               <td><img src={`http://127.0.0.1:8000${ordermoree.image}`} 
-              width="100"
-               height="150"/></td> 
-              <td>{ordermoree.product}</td>
-              <td>{ordermoree.size}</td>
-              <td>{ordermoree.order}</td>
-              <td>{ordermoree.quantity}</td>
-              <td>{ordermoree.price}</td>
-              
+  {ordermore.map((ordermoree) => (
+    <tr key={ordermoree.id}>
+      <td>{ordermoree.slno}</td>
+      <td>{ordermoree.date}</td>
+      <td><img src={`http://127.0.0.1:8000${ordermoree.image}`} width="100" height="150"/></td>
+      <td>{ordermoree.product}</td>
+      <td>{ordermoree.size}</td>
+      <td>{ordermoree.order}</td>
+      <td>{ordermoree.quantity}</td>
+      <td>{ordermoree.price}</td>
+      <td>
+        <a href={`/AddRating/${ordermoree.pid}`}>Add Rating</a>
+      </td>
+    </tr>
+  ))}
+</tbody>
 
-          </tr>
-
-          
-        
-          )
-          )}
-           {/* <tr>
-                <td colSpan={10}>
-                    <a href="/Payment">Create Payment</a>
-                </td>
-            
-            </tr> */}
-
-        </tbody>
       </table>
     </div>
   );

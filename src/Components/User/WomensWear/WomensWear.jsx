@@ -10,6 +10,7 @@ import React ,{useState,useEffect}from "react";
 import axios from "axios";
 import "./WomensWear.css"
 import Navbar from "../Navbar/Navbar";
+import { useNavigate } from "react-router-dom";
 
 
 // const ProductsData=[
@@ -134,6 +135,9 @@ import Navbar from "../Navbar/Navbar";
 
 const WomensWear = () => {
    const [ProductsData,setProductsData]=useState([]);
+    const navigate = useNavigate();
+    const lid=localStorage.getItem("lid");
+    const type=localStorage.getItem("type")
   useEffect(()=>{
     const fetchdata=async()=>{
       try{
@@ -154,7 +158,17 @@ const WomensWear = () => {
 
   },[])
   const handleClick=async(id)=>{
+    
 
+    if (!lid) {
+      alert("please login")
+      navigate("/login")
+    }
+    else if (type=="admin" ) {
+      alert("please login")
+      navigate("/login")
+    }
+    else{
       const formdata = new FormData();
 
       formdata.append("lid",localStorage.getItem('lid'));
@@ -169,7 +183,16 @@ const WomensWear = () => {
         window.location.reload();
         
     }
-   
+     else if (vv.data.message === "Already Added") {
+        alert("Product already added to cart");
+      } 
+       else if (vv.data.message === "Out of stock") {
+        alert("Out of stock");
+      } 
+    else{
+      alert("please login")
+    }
+  }
 
   }
   
@@ -198,6 +221,8 @@ const WomensWear = () => {
                 src={`http://127.0.0.1:8000${data.image}`}
                 alt={data.title}
                 className="womens-card-img"
+                 onClick={() => navigate(`/product/${data.id}`)}
+                 style={{ cursor: "pointer" }}
               />
 
               <h3 className="womens-font-semibold">{data.name}</h3>
@@ -205,7 +230,7 @@ const WomensWear = () => {
 
               {/* Rating */}
               <div className="womens-rating">
-  ⭐ <span>{data.rating}</span>
+  ⭐ <span>{data.avg_rating}</span>
 </div>
 
 

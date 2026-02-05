@@ -65,9 +65,11 @@ const Order=()=>{
 
 
   return (
+    <div>
+       <AdminNavbar/>
     <div className="view-order-container">
 
-                <AdminNavbar/>
+               
                 
     {/* <div className='search'>
     <input
@@ -136,6 +138,7 @@ const Order=()=>{
 
         </tbody>
       </table>
+    </div>
     </div>
   );
 };

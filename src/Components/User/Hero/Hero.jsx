@@ -61,7 +61,7 @@ const Hero = () => {
         <div className="hero-image">
           <img src={slides[index].image} alt="shopping" />
         </div>
-      </div>
+      </div>  
 
       <div className="dots">
         {slides.map((_, i) => (

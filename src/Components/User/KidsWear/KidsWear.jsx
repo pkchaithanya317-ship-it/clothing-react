@@ -6,6 +6,7 @@ import Navbar from "../Navbar/Navbar";
 // import { FaStar } from "react-icons/fa";
 import "./KidsWear.css"
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 // const ProductsData = [
 //   {
@@ -28,8 +29,10 @@ import axios from "axios";
 // ];
 
 const KidsWear = () => {
-
+  const navigate = useNavigate();
+  const lid=localStorage.getItem("lid");
   const [ProductsData,setProductsData]=useState([]);
+  const type=localStorage.getItem("type")
   // const [ProductsData,setProductsData]=useState([]);
   useEffect(()=>{
     const fetchdata=async()=>{
@@ -48,6 +51,15 @@ const KidsWear = () => {
   },[])
 
    const handleClick=async(id)=>{
+      if (!lid) {
+      alert("please login")
+      navigate("/login")
+    }
+    else if (type=="admin" ) {
+      alert("please login")
+      navigate("/login")
+    }
+    else{
 
       const formdata = new FormData();
 
@@ -63,8 +75,17 @@ const KidsWear = () => {
         window.location.reload();
         
     }
+     else if (vv.data.message === "Already Added") {
+        alert("Product already added to cart");
+      } 
+       else if (vv.data.message === "Out of stock") {
+        alert("Out of stock");
+      } 
+     else{
+      alert("please login")
+    }
    
-
+  }
   }
 
 
@@ -92,6 +113,8 @@ const KidsWear = () => {
                 src={`http://127.0.0.1:8000${data.image}`}
                 alt={data.title}
                 className="kids-card-img"
+                 onClick={() => navigate(`/product/${data.id}`)}
+                 style={{ cursor: "pointer" }}
               />
 
               <h3 className="kids-font-semibold">{data.name}</h3>
@@ -99,7 +122,7 @@ const KidsWear = () => {
 
               {/* Rating */}
               <div className="kids-rating">
-  ⭐ <span>{data.rating}</span>
+  ⭐ <span>{data.avg_rating}</span>
 </div>
 
 

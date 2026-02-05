@@ -76,14 +76,20 @@ const Navbar = ( ) => {
 
   // Check login status on page load
   useEffect(() => {
-    const user = localStorage.getItem("user");
-    if (user) {
+    const user = localStorage.getItem("type");
+    console.log(user,"userrr");
+    
+    if (user==="user") {
       setIsLoggedIn(true);
     }
+    else{
+      
+    }
+
   }, []);
 
   const handleLogout = () => {
-    localStorage.removeItem("user");
+    localStorage.removeItem("type");
     localStorage.removeItem("lid");
     setIsLoggedIn(false);
     navigate("/login");
@@ -145,11 +151,11 @@ const Navbar = ( ) => {
       {/* lower Navbar */}
       <div className='menu'>
         <h3><a href='/'>Home</a></h3>
-        <h3><a href='/TopRatedProducts'>Top Rated</a></h3>
+        {/* <h3><a href='/TopRatedProducts'>Top Rated</a></h3> */}
         <h3><a href='/KidsWear'>Kid's Wear</a></h3>
         <h3><a href='/MensWear'>Men's Wear</a></h3>
         <h3><a href='/WomensWear'>Women's Wear</a></h3>
-        <h3><a href='#'>Trending Items</a></h3>
+        {/* <h3><a href='#'>Trending Items</a></h3> */}
         <h3><a href='/ViewOrder'>Orders</a></h3>
       </div>
     </div>

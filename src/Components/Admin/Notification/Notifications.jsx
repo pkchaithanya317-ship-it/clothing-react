@@ -61,8 +61,10 @@ const Notifications = () => {
   };
 
   return (
-    <div className="noti-container">
+    <div>
       <AdminNavbar/>
+    <div className="noti-container">
+      
       <form
         className="noti-form"
         onSubmit={handleSubmit}
@@ -102,6 +104,7 @@ const Notifications = () => {
           {loading ? "Adding..." : "Add"}
         </button>
       </form>
+    </div>
     </div>
   )
 }

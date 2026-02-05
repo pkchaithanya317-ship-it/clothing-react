@@ -100,8 +100,10 @@ const EditProduct = () => {
   },[])
 
   return (
-    <div className="edit-product-container">
+    <div>
       <AdminNavbar />
+    <div className="edit-product-container">
+      
       <h2 className="edit-product-heading">Edit Product</h2>
       <form className="edit-product-form" onSubmit={handleSubmit}>
         <div>
@@ -139,16 +141,24 @@ const EditProduct = () => {
           />
         </div>
 
-        <div>
-          {/* <label>Size:</label> */}
-          <input
-            type="text"
+         <select
+        //  {fetchCategory.map((categories))}
             name="size"
-            className="edit-product-size"
             value={product.size}
             onChange={handleChange}
-          />
-        </div>
+            required
+            className="add-product-size">
+
+
+            <option value="">Select Size</option>
+            <option value="XL">XS</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+            
+        </select>
 
         <div>
           {/* <label>Color:</label> */}
@@ -181,8 +191,8 @@ const EditProduct = () => {
             >
 
               {fetchCat.map((value,index)=>(
- <option key={value.id} value={value.name}>
-      {value.category}
+ <option key={value.id} value={value.id}>
+      {value.name}
     </option>              ))}
           
         </select>
@@ -198,6 +208,7 @@ const EditProduct = () => {
 
         <button type="submit">Update Product</button>
       </form>
+    </div>
     </div>
   );
 };

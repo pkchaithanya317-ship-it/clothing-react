@@ -66,10 +66,10 @@ const AddCategory = () => {
 
 
   return (
-    
-     
+    <div>
+     <AdminNavbar/>
     <div className="add-category-container">
-      <AdminNavbar/>
+      
 
        
       <form
@@ -122,6 +122,7 @@ const AddCategory = () => {
           {loading ? "Adding..." : "Add"}
         </button>
       </form>
+    </div>
     </div>
   )
 }

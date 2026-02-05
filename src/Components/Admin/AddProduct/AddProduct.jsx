@@ -97,8 +97,10 @@ const AddProduct = () => {
   
 
   return (
-    <div className="add-product-container">
+    <div>
       <AdminNavbar/>
+    <div className="add-product-container">
+      
       <form
         className="add-product-form"
         onSubmit={handleSubmit}
@@ -206,7 +208,7 @@ const AddProduct = () => {
 
               {fetchCat.map((value,index)=>(
  <option key={value.id} value={value.id}>
-      {value.category}
+      {value.name}
     </option>              ))}
           
         </select>
@@ -223,6 +225,7 @@ const AddProduct = () => {
           {loading ? "Adding..." : "Add"}
         </button>
       </form>
+    </div>
     </div>
   )
 }
